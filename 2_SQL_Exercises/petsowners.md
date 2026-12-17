@@ -3,6 +3,7 @@
 You are assisting a vet clinic in making sense of their data. Their data is in two tables. And they need you tu perform the following analytics:
 
 1. How many pets, how many owners? Hint: use [COUNT()](https://www.postgresql.org/docs/8.2/functions-aggregate.html)
+
 ```select count(*) from PETS;
 select count(*) from owners;
 ```
@@ -10,7 +11,7 @@ select count(*) from owners;
 ```select "name", count(*) as total 
 from pets
 group by "name"
-order by total desc```
+order by total desc;```
 
 3. What kind of pets do we have? Hint: use [DISTINCT](https://www.postgresql.org/docs/9.5/sql-select.html)
 ```select distinct "kind"
