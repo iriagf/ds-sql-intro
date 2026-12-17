@@ -3,20 +3,44 @@
 You are assisting a vet clinic in making sense of their data. Their data is in two tables. And they need you tu perform the following analytics:
 
 1. How many pets, how many owners? Hint: use [COUNT()](https://www.postgresql.org/docs/8.2/functions-aggregate.html)
-select count(*) from PETS;
+```select count(*) from PETS;
 select count(*) from owners;
-3. What are the most and least common pet names? Hint: use [ORDER BY](https://www.postgresql.org/docs/8.1/queries-order.html)
-select "name", count(*) as total 
+```
+2. What are the most and least common pet names? Hint: use [ORDER BY](https://www.postgresql.org/docs/8.1/queries-order.html)
+```select "name", count(*) as total 
 from pets
 group by "name"
-order by total desc
-5. What kind of pets do we have? Hint: use [DISTINCT](https://www.postgresql.org/docs/9.5/sql-select.html)
-6. What is the gender balance across pets and species? Hint: use [GROUP BY](https://www.postgresql.org/docs/9.4/tutorial-agg.html)
-7. What is the average age of the pets? Hint: use [AVG()](https://www.postgresql.org/docs/9.4/tutorial-agg.html)
-8. How many owners have more than one pet? Hint: use [GROUP BY HAVING](https://www.postgresql.org/docs/9.4/tutorial-agg.html)
-9. Do the owners that have more than one pet have the same kind of pet. Hint: use [ARRAY_AGG](https://www.postgresqltutorial.com/postgresql-aggregate-functions/postgresql-array_agg/)
-10. Do owners name their pets like owners? Hint: use [INNER JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html)
-11. Extract the information of pet names and owners side-by-side! Hint: use [FULL JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html)
+order by total desc```
+
+3. What kind of pets do we have? Hint: use [DISTINCT](https://www.postgresql.org/docs/9.5/sql-select.html)
+```select distinct "kind"
+from pets
+```
+
+4. What is the gender balance across pets and species? Hint: use [GROUP BY](https://www.postgresql.org/docs/9.4/tutorial-agg.html)
+```select "gender", "kind", count(*) as total
+from pets
+group by gender, kind
+order by kind, total desc;
+```
+
+5. What is the average age of the pets? Hint: use [AVG()](https://www.postgresql.org/docs/9.4/tutorial-agg.html)
+```select AVG(age)
+from pets;
+```
+6. How many owners have more than one pet? Hint: use [GROUP BY HAVING](https://www.postgresql.org/docs/9.4/tutorial-agg.html)
+```select ownerid, count(*) as num_pets
+from pets
+group by "ownerid"
+having count(*) > 1
+order by num_pets desc
+```
+
+7. Do the owners that have more than one pet have the same kind of pet. Hint: use [ARRAY_AGG](https://www.postgresqltutorial.com/postgresql-aggregate-functions/postgresql-array_agg/)
+
+8. Do owners name their pets like owners? Hint: use [INNER JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html)
+
+9. Extract the information of pet names and owners side-by-side! Hint: use [FULL JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html)
 12. What are the cities with the largest amount (top 3) of pets? Hint: use [INNER JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html)
 
 ### Let's look at some of the procedures those pets had.
