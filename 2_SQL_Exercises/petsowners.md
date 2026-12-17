@@ -3,43 +3,45 @@
 You are assisting a vet clinic in making sense of their data. Their data is in two tables. And they need you tu perform the following analytics:
 
 1. How many pets, how many owners? Hint: use [COUNT()](https://www.postgresql.org/docs/8.2/functions-aggregate.html)
-
-```select count(*) from PETS;
+```sql
+select count(*) from PETS;
 select count(*) from owners;
 ```
 2. What are the most and least common pet names? Hint: use [ORDER BY](https://www.postgresql.org/docs/8.1/queries-order.html)
-
-```select "name", count(*) as total 
+```sql
+select "name", count(*) as total 
 from pets
 group by "name"
-order by total desc;```
+order by total desc;
+```
 
 3. What kind of pets do we have? Hint: use [DISTINCT](https://www.postgresql.org/docs/9.5/sql-select.html)
-
-```select distinct "kind"
-from pets
+```sql
+select distinct "kind"
+from pets;
 ```
 
 4. What is the gender balance across pets and species? Hint: use [GROUP BY](https://www.postgresql.org/docs/9.4/tutorial-agg.html)
-
-```select "gender", "kind", count(*) as total
+```sql
+select "gender", "kind", count(*) as total
 from pets
 group by gender, kind
 order by kind, total desc;
 ```
 
 5. What is the average age of the pets? Hint: use [AVG()](https://www.postgresql.org/docs/9.4/tutorial-agg.html)
-
-```select AVG(age)
+```sql
+select AVG(age)
 from pets;
 ```
-6. How many owners have more than one pet? Hint: use [GROUP BY HAVING](https://www.postgresql.org/docs/9.4/tutorial-agg.html)
 
-```select ownerid, count(*) as num_pets
+6. How many owners have more than one pet? Hint: use [GROUP BY HAVING](https://www.postgresql.org/docs/9.4/tutorial-agg.html)
+```sql
+select ownerid, count(*) as num_pets
 from pets
 group by "ownerid"
 having count(*) > 1
-order by num_pets desc
+order by num_pets desc;
 ```
 
 7. Do the owners that have more than one pet have the same kind of pet. Hint: use [ARRAY_AGG](https://www.postgresqltutorial.com/postgresql-aggregate-functions/postgresql-array_agg/)
