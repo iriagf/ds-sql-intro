@@ -47,9 +47,37 @@ order by num_pets desc;
 7. Do the owners that have more than one pet have the same kind of pet. Hint: use [ARRAY_AGG](https://www.postgresqltutorial.com/postgresql-aggregate-functions/postgresql-array_agg/)
 
 8. Do owners name their pets like owners? Hint: use [INNER JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html)
+```sql
+SELECT owners."name", pets."name"
+from owners
+INNER JOIN pets on pets."ownerid" = owners."ownerid"
+where owners."name" = pets."name";
+
+-- Con Alias
+SELECT o."name" as owner_name, p."name" as pet_name
+from owners o
+INNER JOIN pets p on p."ownerid" = o."ownerid"
+where o."name" = p."name";
+```
 
 9. Extract the information of pet names and owners side-by-side! Hint: use [FULL JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html)
-12. What are the cities with the largest amount (top 3) of pets? Hint: use [INNER JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html)
+```slq
+select owners."name" as owner_name,
+       pets."name"   as pet_name
+from owners
+full join pets on pets."ownerid" = owners."ownerid"
+order by owner_name;
+```
+
+10. What are the cities with the largest amount (top 3) of pets? Hint: use [INNER JOIN](https://www.postgresql.org/docs/8.3/tutorial-join.html)
+
+```sql
+select owners."city", count(*) as total_pets
+from owners
+inner join pets on pets."ownerid" = owners."ownerid"
+group by owners."city"
+order by total_pets desc;
+```
 
 ### Let's look at some of the procedures those pets had.
 
